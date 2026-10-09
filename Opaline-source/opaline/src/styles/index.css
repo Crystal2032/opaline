@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./glass.css" layer(components);
+@import "./app.css" layer(components);
+
+@theme inline {
+  --font-sans: var(--font-ui);
+  --font-serif: var(--font-display);
+  --font-mono: var(--font-code);
+  --color-fg: var(--text-1);
+  --color-fg-2: var(--text-2);
+  --color-fg-3: var(--text-3);
+  --color-hairline: var(--hairline);
+  --color-hover: var(--hover);
+  --color-press: var(--press);
+  --color-selected: var(--selected);
+  --color-accent: var(--accent);
+  --color-solid: var(--solid);
+  --color-on-solid: var(--on-solid);
+}

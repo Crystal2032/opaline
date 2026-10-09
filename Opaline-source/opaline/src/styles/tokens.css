@@ -1,0 +1,196 @@
+/*
+ * Opaline design tokens.
+ * Pearl (light) is defined on :root; Graphite (dark) overrides only tokens,
+ * for the OS preference and for an explicit data-theme choice.
+ */
+
+/* Ambient colors come from the playing album and cross-fade between tracks. */
+@property --amb-1 { syntax: "<color>"; inherits: true; initial-value: #d9d3ea; }
+@property --amb-2 { syntax: "<color>"; inherits: true; initial-value: #ebd9dc; }
+@property --amb-3 { syntax: "<color>"; inherits: true; initial-value: #d6e3ee; }
+@property --amb-4 { syntax: "<color>"; inherits: true; initial-value: #eee0d8; }
+
+/* Cursor light: direction (-1..1) and position, smoothed by transitions. */
+@property --gx { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --gy { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --cx { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --cy { syntax: "<length>"; inherits: true; initial-value: 0px; }
+
+/* Specular strength on each glass element (rises on hover). */
+@property --spec-a { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+:root {
+  --font-ui: "Geist", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-code: "Geist Mono", "Cascadia Mono", ui-monospace, monospace;
+
+  /* Brand neutrals and pastels */
+  --pearl: #f7f5f3;
+  --smoke: #8c8791;
+  --lavender: #b8b1d9;
+  --rose: #d6afb5;
+  --coral: #edbba9;
+  --sky: #bad2e5;
+
+  /* Pearl theme */
+  --ink: 30 27 36;
+  --text-1: rgb(30 27 36 / 0.9);
+  --text-2: rgb(30 27 36 / 0.56);
+  --text-3: rgb(30 27 36 / 0.38);
+  --hairline: rgb(30 27 36 / 0.075);
+  --hover: rgb(30 27 36 / 0.045);
+  --press: rgb(30 27 36 / 0.075);
+  --selected: rgb(255 255 255 / 0.62);
+  --shadow: 58 46 78;
+
+  --sheet-base: #efedee;
+  --amb-mix: 78%;
+  --amb-glow: rgb(255 255 255 / 0.22);
+  --pane-tint: rgb(255 255 255 / 0.26);
+  --bar-tint-top: rgb(255 255 255 / 0.74);
+  --bar-tint-bottom: rgb(250 248 248 / 0.68);
+  --thick-tint-top: rgb(255 255 255 / 0.5);
+  --thick-tint-bottom: rgb(250 248 249 / 0.36);
+  --thin-tint-top: rgb(255 255 255 / 0.44);
+  --thin-tint-bottom: rgb(255 255 255 / 0.26);
+  --float-tint-top: rgb(252 251 251 / 0.8);
+  --float-tint-bottom: rgb(248 246 247 / 0.72);
+  --solid-surface: #f4f2f2;
+
+  --rim-light: rgb(255 255 255 / 0.9);
+  --rim-shade: rgb(255 255 255 / 0.3);
+  --edge: rgb(255 255 255 / 0.5);
+  --outline: rgb(30 27 36 / 0.1);
+  --fringe-warm: rgb(238 160 150 / 0.4);
+  --fringe-cool: rgb(140 180 232 / 0.42);
+  --inner-glow: rgb(255 255 255 / 0.2);
+
+  --solid: #1f1c25;
+  --on-solid: #f7f5f3;
+  --accent: color-mix(in oklab, var(--amb-1) 42%, rgb(var(--ink)));
+  --accent-soft: color-mix(in oklab, var(--amb-1) 70%, white);
+
+  --grain-opacity: 0.09;
+  --wallpaper-1: #cfc9dc;
+  --wallpaper-2: #e4cfd2;
+  --wallpaper-3: #c9d9e6;
+  --wallpaper-base: #dcd8de;
+
+  --glass-k: 1;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 20.3%, 1.043 24.3%, 1.035 28.4%, 1.007 36.3%, 0.998 47.3%, 1);
+  --dur-fast: 180ms;
+  --dur-mid: 280ms;
+  --dur-slow: 450ms;
+
+  --sidebar-w: 232px;
+  --titlebar-h: 48px;
+  --playerbar-h: 84px;
+  --window-r: 18px;
+
+  color-scheme: light;
+  transition:
+    --amb-1 1.2s var(--ease-out),
+    --amb-2 1.2s var(--ease-out),
+    --amb-3 1.2s var(--ease-out),
+    --amb-4 1.2s var(--ease-out),
+    --gx 0.9s var(--ease-out),
+    --gy 0.9s var(--ease-out),
+    --cx 0.5s var(--ease-out),
+    --cy 0.5s var(--ease-out);
+}
+
+@supports not (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring: cubic-bezier(0.3, 1.25, 0.5, 1);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="pearl"]) {
+    --ink: 240 236 244;
+    --text-1: rgb(244 241 247 / 0.92);
+    --text-2: rgb(244 241 247 / 0.58);
+    --text-3: rgb(244 241 247 / 0.36);
+    --hairline: rgb(255 255 255 / 0.07);
+    --hover: rgb(255 255 255 / 0.055);
+    --press: rgb(255 255 255 / 0.09);
+    --selected: rgb(255 255 255 / 0.1);
+    --shadow: 6 4 12;
+    --sheet-base: #1d1b21;
+    --amb-mix: 34%;
+    --amb-glow: rgb(255 255 255 / 0.06);
+    --pane-tint: rgb(30 28 35 / 0.34);
+    --bar-tint-top: rgb(44 41 50 / 0.82);
+    --bar-tint-bottom: rgb(30 28 35 / 0.8);
+    --thick-tint-top: rgb(52 49 58 / 0.56);
+    --thick-tint-bottom: rgb(34 32 39 / 0.5);
+    --thin-tint-top: rgb(255 255 255 / 0.1);
+    --thin-tint-bottom: rgb(255 255 255 / 0.04);
+    --float-tint-top: rgb(44 41 50 / 0.86);
+    --float-tint-bottom: rgb(34 32 39 / 0.84);
+    --solid-surface: #2a272f;
+    --rim-light: rgb(255 255 255 / 0.22);
+    --rim-shade: rgb(255 255 255 / 0.06);
+    --edge: rgb(255 255 255 / 0.12);
+    --outline: rgb(0 0 0 / 0.35);
+    --fringe-warm: rgb(240 160 150 / 0.22);
+    --fringe-cool: rgb(140 180 240 / 0.24);
+    --inner-glow: rgb(255 255 255 / 0.04);
+    --solid: #f4f1f6;
+    --on-solid: #1d1b21;
+    --accent: color-mix(in oklab, var(--amb-1) 55%, white);
+    --accent-soft: color-mix(in oklab, var(--amb-1) 40%, black);
+    --grain-opacity: 0.06;
+    --bloom-dim: 0.28;
+    --wallpaper-1: #3a3448;
+    --wallpaper-2: #4a3a40;
+    --wallpaper-3: #2f3d4c;
+    --wallpaper-base: #232129;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="graphite"] {
+  --ink: 240 236 244;
+  --text-1: rgb(244 241 247 / 0.92);
+  --text-2: rgb(244 241 247 / 0.58);
+  --text-3: rgb(244 241 247 / 0.36);
+  --hairline: rgb(255 255 255 / 0.07);
+  --hover: rgb(255 255 255 / 0.055);
+  --press: rgb(255 255 255 / 0.09);
+  --selected: rgb(255 255 255 / 0.1);
+  --shadow: 6 4 12;
+  --sheet-base: #1d1b21;
+  --amb-mix: 34%;
+  --amb-glow: rgb(255 255 255 / 0.06);
+  --pane-tint: rgb(30 28 35 / 0.34);
+  --bar-tint-top: rgb(44 41 50 / 0.82);
+  --bar-tint-bottom: rgb(30 28 35 / 0.8);
+  --thick-tint-top: rgb(52 49 58 / 0.56);
+  --thick-tint-bottom: rgb(34 32 39 / 0.5);
+  --thin-tint-top: rgb(255 255 255 / 0.1);
+  --thin-tint-bottom: rgb(255 255 255 / 0.04);
+  --float-tint-top: rgb(44 41 50 / 0.86);
+  --float-tint-bottom: rgb(34 32 39 / 0.84);
+  --solid-surface: #2a272f;
+  --rim-light: rgb(255 255 255 / 0.22);
+  --rim-shade: rgb(255 255 255 / 0.06);
+  --edge: rgb(255 255 255 / 0.12);
+  --outline: rgb(0 0 0 / 0.35);
+  --fringe-warm: rgb(240 160 150 / 0.22);
+  --fringe-cool: rgb(140 180 240 / 0.24);
+  --inner-glow: rgb(255 255 255 / 0.04);
+  --solid: #f4f1f6;
+  --on-solid: #1d1b21;
+  --accent: color-mix(in oklab, var(--amb-1) 55%, white);
+  --accent-soft: color-mix(in oklab, var(--amb-1) 40%, black);
+  --grain-opacity: 0.06;
+  --bloom-dim: 0.28;
+  --wallpaper-1: #3a3448;
+  --wallpaper-2: #4a3a40;
+  --wallpaper-3: #2f3d4c;
+  --wallpaper-base: #232129;
+  color-scheme: dark;
+}

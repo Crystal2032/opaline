@@ -1,0 +1,30 @@
+[package]
+name = "opaline"
+version = "0.1.0"
+description = "Opaline, a liquid-glass music player"
+edition = "2021"
+
+[lib]
+name = "opaline_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "protocol-asset"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.40", features = ["bundled"] }
+lofty = "0.25"
+walkdir = "2.5"
+rayon = "1.12"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "bmp", "gif"] }
+blake3 = "1.8"
+rfd = "0.17"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
